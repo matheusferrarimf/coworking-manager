@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coworking Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Sistema de Gestao</p>
+          <h1>Pequeno Coworking</h1>
+        </div>
+        <div class="status" id="statusBadge">
+          <span class="status-dot"></span>
+          <span>Verificando banco...</span>
+        </div>
+      </section>
+
+      <section class="layout">
+        <form class="panel form-panel" id="reservationForm">
+          <div class="panel-header">
+            <h2>Nova reserva</h2>
+          </div>
+
+          <label>
+            Cliente
+            <input name="client_name" type="text" placeholder="Ex.: Ana Souza" required />
+          </label>
+
+          <label>
+            Espaco
+            <select name="space_name" required>
+              <option value="">Selecione</option>
+              <option value="Mesa compartilhada">Mesa compartilhada</option>
+              <option value="Sala de reuniao">Sala de reuniao</option>
+              <option value="Sala privativa">Sala privativa</option>
+            </select>
+          </label>
+
+          <div class="grid">
+            <label>
+              Data
+              <input name="reservation_date" type="date" required />
+            </label>
+            <label>
+              Inicio
+              <input name="start_time" type="time" required />
+            </label>
+            <label>
+              Fim
+              <input name="end_time" type="time" required />
+            </label>
+          </div>
+
+          <label>
+            Observacoes
+            <textarea name="notes" rows="3" placeholder="Opcional"></textarea>
+          </label>
+
+          <button type="submit">Salvar reserva</button>
+          <p class="feedback" id="formFeedback"></p>
+        </form>
+
+        <section class="panel table-panel">
+          <div class="panel-header horizontal">
+            <div>
+              <h2>Reservas cadastradas</h2>
+            </div>
+            <button class="secondary" id="refreshButton" type="button">Atualizar</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Espaco</th>
+                  <th>Data</th>
+                  <th>Horario</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTable">
+                <tr>
+                  <td colspan="5">Carregando reservas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

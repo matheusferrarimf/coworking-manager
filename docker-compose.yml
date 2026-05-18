@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    image: ${DOCKERHUB_USER:-seu-usuario}/coworking-manager:latest
+    container_name: coworking_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    networks:
+      - coworking_network
+
+  db:
+    image: postgres:16-alpine
+    container_name: coworking_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - coworking_network
+
+volumes:
+  postgres_data:
+
+networks:
+  coworking_network:
+    driver: bridge
